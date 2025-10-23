@@ -450,40 +450,6 @@ class PowerCircle:
         elif circle_type == "sending_end":
             center = Point(k * cmath.cos(alpha - beta), -k * cmath.sin(alpha - beta))
 
-        if V_ref is not None and P is not None and Q is not None:
-            radius = abs(V) * abs(V_ref) / (abs(a2))
-            operation_point = Point(P, Q)
-
-        elif V_ref is not None and S is not None:
-            radius = abs(V) * abs(V_ref) / (abs(a2))
-            operation_point = Point(S.real, S.imag)
-
-        elif P is not None and Q is not None:
-            radius = geometry.distance(center, Point(P, Q))
-            operation_point = Point(P, Q)
-
-        elif S is not None:
-            radius = geometry.distance(center, Point(S.real, S.imag))
-            operation_point = Point(S.real, S.imag)
-
-        elif P is not None and power_factor is not None:
-
-            Q = P * cmath.sqrt(1 / power_factor ** 2 - 1).real
-
-            if power_factor < 0:
-                Q = -Q
-
-            radius = geometry.distance(center, Point(P, Q))
-            operation_point = Point(P, Q)
-
-        elif Q is not None and power_factor is not None:
-            P = Q / cmath.sqrt(1 / power_factor ** 2 - 1).real
-            radius = geometry.distance(center, Point(P, Q))
-            operation_point = Point(P, Q)
-
-        else:
-            raise AttributeError("Enought attributes to calculate not found")
-
         return radius, center, operation_point
 
     def _cal_parameters(self, type1, type2):
