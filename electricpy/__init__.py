@@ -2415,7 +2415,8 @@ def sampfft(data, dt, minfreq=60.0, complex=False):
     """
     # Calculate Terms
     FR = 1 / (dt * len(data))
-    NN = 1 // (dt * minfreq)
+    NN = int(1 / (dt * minfreq))
+    
     # Test for Invalid System
     if FR > minfreq:
         raise ValueError(
@@ -2427,12 +2428,13 @@ def sampfft(data, dt, minfreq=60.0, complex=False):
         y = _np.fft.rfft(data) / len(data)
     else:
         # Slice data array to appropriate fundamental frequency
-        cut_data = data[:int(NN)]
+        cut_data = data[:NN]
         # Evaluate FFT
         y = _np.fft.rfft(cut_data) / len(cut_data)
+    
     # Return Complex Values
     if complex:
-        return (y)
+        return y
     # Split out useful values
     else:
         y *= 2
