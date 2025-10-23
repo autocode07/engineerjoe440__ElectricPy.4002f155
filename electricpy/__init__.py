@@ -2940,11 +2940,6 @@ def suspension_insulators(number_capacitors, capacitance_ratio, Voltage):
             if i >= j:
                 m[i, j] = 1 / capacitance_ratio
 
-    for i in range(number_capacitors - 1):
-        m[i, i] = (1 + 1 / capacitance_ratio)
-
-        m[i, i + 1] = -1
-
     m[number_capacitors - 1, :] = 1
 
     v = _np.zeros((number_capacitors, 1))
