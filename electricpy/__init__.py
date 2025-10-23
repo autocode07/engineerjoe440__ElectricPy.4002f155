@@ -140,9 +140,9 @@ def reactance(z, freq=60, sensetivity=1e-12):
         else:
             R = 0
         if z.imag > 0:
-            out = z / (w * 1j)
+            out = z / (1j * w)
         else:
-            out = 1 / (w * 1j * z)
+            out = (1j * w * z) / 1
         out = abs(out)
         # Combine with resistance if present
         if R != 0: out = (R, out)
@@ -150,7 +150,7 @@ def reactance(z, freq=60, sensetivity=1e-12):
         if z > 0:
             out = z / w
         else:
-            out = 1 / (w * z)
+            out = 1 / (z * w)
         out = abs(out)
     # Return Output
     return out
