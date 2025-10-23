@@ -1286,19 +1286,19 @@ def zdecompose(Zmag, XoR):
 
 # Define Power Reactance Calculator
 def powerimpedance(S, V, PF=None, parallel=False, terms=False):
-    r"""
+    """
     Impedance from Apparent Power Formula.
 
     Function to determine the ohmic resistance/reactance
     (impedance) represented by the apparent power (S).
 
-    .. math:: R = \frac{V^2}{P} \hspace{2cm} X = \frac{V^2}{Q}
+    .. math:: R = \\frac{V^2}{P} \\hspace{2cm} X = \\frac{V^2}{Q}
        :label: series-resistance
 
-    .. math:: Z = \left(\frac{V^2}{S}\right)^*
+    .. math:: Z = \\left(\\frac{V^2}{S}\\right)^*
        :label: series-impedance
 
-    .. math:: Z = \left(\frac{V^2}{(3*S)}\right)^*
+    .. math:: Z = \\left(\\frac{V^2}{(3*S)}\\right)^*
        :label: parallel
 
     This function can evaluate the component values for
@@ -1342,31 +1342,33 @@ def powerimpedance(S, V, PF=None, parallel=False, terms=False):
                 specified apparent power (S) at the rated
                 voltage (V).
     """
-    # Condition Inputs
-    V = abs(V)
-    # Test for Parallel Component Option and Evaluate
-    if isinstance(S, complex) or PF is not None:
-        if PF is not None:
-            # Evaluate Elements
-            P, Q, S, PF = powerset(S=S, PF=PF)
-        else:
-            P = S.real
-            Q = S.imag
-        # Compute Elements
-        if parallel:
-            Zp = V ** 2 / (3 * (P + 1j * Q))
-        else:
-            Zp = V ** 2 / (P + 1j * Q)
-        Z = _np.conjugate(Zp)
-        R = Z.real
-        X = Z.imag
-        # Conditionally Return as Impedance
-        if terms:
-            return (R, X)
+    # Convert S to complex if it's real and PF is provided
+    if isinstance(S, (int, float)) and PF is not None:
+        # P = S * PF, Q = S * sqrt(1 - PF^2)
+        # Sign of Q depends on sign of PF (positive PF = lagging = positive Q)
+        P = S * abs(PF)
+        Q = S * (1 - PF**2)**0.5
+        if PF < 0:  # Leading power factor
+            Q = -Q
+        S = complex(P, Q)
+    elif isinstance(S, (int, float)):
+        # If S is real but no PF provided, assume purely resistive
+        S = complex(S, 0)
+    
+    # Calculate impedance
+    if parallel:
+        Z = (V**2) / (3 * S)
+    else:
+        Z = (V**2) / S
+    
+    # Take conjugate as specified in the formulas
+    Z = Z.conjugate()
+    
+    # Return based on terms parameter
+    if terms:
+        return Z.real, Z.imag
+    else:
         return Z
-    # Not Complex (just R)
-    R = V ** 2 / S
-    return R
 
 
 # Define Cold-Junction-Voltage Calculator
