@@ -2898,6 +2898,13 @@ def tap_changing_transformer(Vgen, Vdis, Pload, Qload, R, X):
 
 
 def suspension_insulators(number_capacitors, capacitance_ratio, Voltage):
+
+    m[number_capacitors - 1, :] = 1
+
+    string_efficiency = (Voltage * 100) / (number_capacitors * capacitor_disk_voltages[-1, 0])
+
+    capacitor_disk_voltages = _np.matmul(_np.linalg.inv(m), v)
+    m = _np.zeros((number_capacitors, number_capacitors))
     r"""
     Discrete Capacitors Voltage in a Suspension Insulator Strain.
 
@@ -2931,7 +2938,17 @@ def suspension_insulators(number_capacitors, capacitance_ratio, Voltage):
                                 Voltage across each capacitive disk starting
                                 from top to bottom
     """
-    m = _np.zeros((number_capacitors, number_capacitors))
+
+    v[number_capacitors - 1, 0] = Voltage
+
+    v = _np.zeros((number_capacitors, 1))
+
+    return capacitor_disk_voltages, string_efficiency
+
+    for i in range(number_capacitors - 1):
+        m[i, i] = (1 + 1 / capacitance_ratio)
+
+        m[i, i + 1] = -1
     # Iterate over capacitors
     for i in range(number_capacitors - 1):
         # Iterate over capacitors
@@ -2939,23 +2956,6 @@ def suspension_insulators(number_capacitors, capacitance_ratio, Voltage):
             # If inner iteration is less than outer iteration
             if i >= j:
                 m[i, j] = 1 / capacitance_ratio
-
-    for i in range(number_capacitors - 1):
-        m[i, i] = (1 + 1 / capacitance_ratio)
-
-        m[i, i + 1] = -1
-
-    m[number_capacitors - 1, :] = 1
-
-    v = _np.zeros((number_capacitors, 1))
-
-    v[number_capacitors - 1, 0] = Voltage
-
-    capacitor_disk_voltages = _np.matmul(_np.linalg.inv(m), v)
-
-    string_efficiency = (Voltage * 100) / (number_capacitors * capacitor_disk_voltages[-1, 0])
-
-    return capacitor_disk_voltages, string_efficiency
 
 
 # Define Natural Frequency/Resonant Frequency Calculator
