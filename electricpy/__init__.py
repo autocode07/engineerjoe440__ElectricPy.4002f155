@@ -2432,11 +2432,10 @@ def sampfft(data, dt, minfreq=60.0, complex=False):
         y = _np.fft.rfft(cut_data) / len(cut_data)
     # Return Complex Values
     if complex:
-        return (y)
-    # Split out useful values
-    else:
         y *= 2
         return y[0].real, y[1:-1].real, -y[1:-1].imag
+    else:
+        return (y)
 
 
 # Define FFT Plotting Function
