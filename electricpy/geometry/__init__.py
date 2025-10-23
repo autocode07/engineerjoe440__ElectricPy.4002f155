@@ -103,22 +103,6 @@ class Line:
         """Return the value of the point when subsituted in a line."""
         return self.a * p.x + self.b * p.y + self.c
 
-    def __str__(self):
-        """Return the string representation of the line."""
-        if self.a == 0:
-            return f"y = {-self.c/self.b}"
-        elif self.b == 0:
-            return f"x = {-self.c/self.a}"
-        elif self.c == 0:
-            if self.a < 0:
-                return f'{-self.a}x + {-self.b}y = 0'
-            else:
-                return f"{self.a}x + {self.b}y = 0"
-        elif self.a < 0:
-            return f'{-self.a}x + {-self.b}y + {-self.c} = 0'
-        else:
-            return f"{self.a}x + {self.b}y + {self.c} = 0"
-
     def __repr__(self) -> str:
         """Return the representation of the line."""
         return f"Line({self.a}, {self.b}, {self.c})"
