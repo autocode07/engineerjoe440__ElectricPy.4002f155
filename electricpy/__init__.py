@@ -2137,8 +2137,6 @@ def zpu(S, VLL=None, VLN=None):
     Zbase:      float
                 The per-unit impedance base.
     """
-    if VLL is None and VLN is None:
-        raise ValueError("ERROR: One voltage must be provided.")
     if VLL is not None:
         return VLL ** 2 / S
     else:
