@@ -63,13 +63,14 @@ class Triangle:
 
     def ortho_center(self):
         """Return the orthoCenter of the triangle."""
-        d1 = self.l2.foot_perpendicular(self.points[0])
-        d2 = self.l3.foot_perpendicular(self.points[1])
-
-        alt_1 = Line.construct(self.points[0], d1)
-        alt_2 = Line.construct(self.points[1], d2)
-
-        return alt_1.intersection(alt_2)
+        # Get altitude from point 2 perpendicular to side connecting points 0 and 1
+        altitude1 = geometry.perpendicular_line(self.l1, self.points[2])
+    
+        # Get altitude from point 0 perpendicular to side connecting points 1 and 2
+        altitude2 = geometry.perpendicular_line(self.l2, self.points[0])
+    
+        # The orthocenter is the intersection of any two altitudes
+        return altitude1.intersection(altitude2)
 
     def circum_center(self):
         """Return the circumCenter of the triangle."""
